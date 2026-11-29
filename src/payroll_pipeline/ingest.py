@@ -1,10 +1,13 @@
 """Download NYC payroll data from the Socrata API and save it as raw Parquet."""
 
+import logging   
 import pandas as pd
 import requests
 
 from pathlib import Path
 from payroll_pipeline import config
+
+logger = logging.getLogger(__name__)
 
 #The 17 columns we expect from the source, in a fixed order
 RAW_COLUMNS = [
@@ -31,6 +34,7 @@ def fetch_page(fiscal_year: int, offset: int, limit: int = config.PAGE_SIZE) -> 
     """Fetch one page of payroll rows for a fiscal year from the NYC API."""
     params = {"$where": f"fiscal_year = {fiscal_year}", "$order": ":id", "$limit": limit, "$offset": offset}
     response = requests.get(config.API_URL, params=params, timeout=config.REQUEST_TIMEOUT_SECONDS)
+    response.raise_for_status()
     return response.json()
 
 def fetch_year(fiscal_year: int) -> pd.DataFrame:
@@ -39,6 +43,7 @@ def fetch_year(fiscal_year: int) -> pd.DataFrame:
     pages = []
     while True:
         rows = fetch_page(fiscal_year, offset)
+        logger.info(f"FY{fiscal_year}: fetched {len(rows):,} rows at offset {offset:,}")
         pages.append(pd.DataFrame(rows, columns=RAW_COLUMNS))
         if len(rows) < config.PAGE_SIZE:
             break
@@ -50,6 +55,7 @@ def save_raw(df: pd.DataFrame, fiscal_year: int) -> Path:
     path = config.RAW_DIR / "payroll" / f"fiscal_year={fiscal_year}" / "data.parquet"
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(path, index=False)
+    logger.info(f"FY{fiscal_year}: saved {len(df):,} rows to {path}")
     return path
 
 def ingest_year(fiscal_year: int) -> Path:
