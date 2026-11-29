@@ -4,8 +4,8 @@
 > AI assistants: read this right after `CLAUDE.md`.
 
 ## Current status
-- **Current day / sprint:** Day 2 — ingestion
-- **Last updated:** 2026-11-20
+- **Current day / sprint:** Day 3 — raw validation and DuckDB load
+- **Last updated:** 2026-11-30
 
 ## Session log
 
@@ -26,6 +26,12 @@
 - **Next:** Day 2: ingest.py, API → raw Parquet by fiscal year (pagination, logging, retries, idempotent).
 - **Blockers / questions:** —
 - **New concepts learned:** data profiling, grain, SoQL, reconciliation, share vs rate, systematic vs random missingness, PII hashing.
+
+### 2026-11-23 to 2026-11-29
+- **Done:** Relearned ingestion step by step in scratch/, then rebuilt ingest.py with pandas (fetch_page, fetch_year, save_raw, ingest_year). Added logging, HTTP error checks, retries with exponential backoff, and a CLI (`uv run payroll-pipeline ingest --year 2025`). FY2025 reconciles: 550,219 rows. Logging caught a silent partial download (300,000 rows), which led to the fail-loudly fix.
+- **Next:** Day 3: validate raw data with pandera, load into DuckDB.
+- **Blockers / questions:** —
+- **New concepts learned:** requests, JSON → Python objects, pagination/offset, functions + type hints, Parquet, logging, silent failures, try/except, retries/backoff, argparse CLI.
 
 <!-- Copy this block for each new session:
 ### YYYY-MM-DD

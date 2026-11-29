@@ -68,6 +68,7 @@ These change only through the Decision Log (section 12).
 4. **Concept checks.** After a concept, Claude may ask 1–3 short questions. Wrong answers are expected; they show what to re-teach.
 5. **Plain language first.** Use simple words, define jargon the first time it appears, and add new terms to `docs/glossary.md`.
 6. **Small, concrete steps.** Every task says exactly what to do, where, and how to check that it worked.
+7. **Yashwanth writes pipeline code himself.** Claude gives the goal, plain-English steps and hints, then reviews. Full code only for setup/support files (config, .gitignore, pyproject, CLI plumbing, docs, CI), or when Yashwanth asks.
 
 ---
 
@@ -106,7 +107,7 @@ These change only through the Decision Log (section 12).
 - **Small functions** with docstrings and type hints.
 - **ruff passes** before every commit (enforced by pre-commit).
 - **Every pipeline step has at least one test.**
-- **Notebooks are for exploration only.** Pipeline logic lives in `src/payroll_pipeline/`.
+- **Exploration happens in `scratch/`** (git-ignored `.py` files, optionally with `# %%` cells). Pipeline logic lives in `src/payroll_pipeline/`.
 - **No large data files in Git.** `data/` is git-ignored.
 
 ---
@@ -148,7 +149,7 @@ These change only through the Decision Log (section 12).
 | Day | Deliverable | Status |
 |---|---|---|
 | 1 | Repo, environment and folder structure; first manual look at the data; `docs/data_profile.md` | ✅ |
-| 2 | `ingest.py`: API → raw Parquet by fiscal year, with pagination, logging, retries; idempotent | ☐ |
+| 2 | `ingest.py`: API → raw Parquet by fiscal year, with pagination, logging, retries; idempotent | ✅ |
 | 3 | pandera raw validation; load raw into DuckDB | ☐ |
 | 4 | dbt setup + staging models (types, cleaning, personal-data masking) | ☐ |
 | 5 | dbt intermediate + mart models (agency-year, overtime, headcount, pay basis) | ☐ |
@@ -176,6 +177,8 @@ Learning new tools may stretch days. Quality comes before speed, but scope does 
 | 2026-11-19 | Stack as listed in section 3 | Matches current DA/analytics-engineering job requirements; all free except Claude API |
 | 2026-11-19 | Claude API for the AI layer | Real LLM summaries; small pay-as-you-go cost approved |
 | 2026-11-19 | 10-day MVP | Yashwanth wants the project portfolio-ready quickly |
+| 2026-11-29 | Ingestion uses pandas (`pd.DataFrame`, `to_parquet`) instead of pyarrow directly | Yashwanth knows pandas; fewer new concepts; same output |
+| 2026-11-29 | Ingestion fails loudly on HTTP errors and retries 3 times with backoff | A server error once caused a silent partial download (300,000 of 550,219 rows) |
 
 ---
 
