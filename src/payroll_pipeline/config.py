@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 # Project root: this file is src/payroll_pipeline/config.py, so go up 2 folders
