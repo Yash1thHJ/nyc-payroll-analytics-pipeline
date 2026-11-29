@@ -3,6 +3,7 @@
 import logging   
 import pandas as pd
 import requests
+import time
 
 from pathlib import Path
 from payroll_pipeline import config
@@ -31,11 +32,20 @@ RAW_COLUMNS = [
 ]
 
 def fetch_page(fiscal_year: int, offset: int, limit: int = config.PAGE_SIZE) -> list[dict]:
-    """Fetch one page of payroll rows for a fiscal year from the NYC API."""
-    params = {"$where": f"fiscal_year = {fiscal_year}", "$order": ":id", "$limit": limit, "$offset": offset}
-    response = requests.get(config.API_URL, params=params, timeout=config.REQUEST_TIMEOUT_SECONDS)
-    response.raise_for_status()
-    return response.json()
+    """Fetch one page of payroll rows for a fiscal year, retrying on temporary errors."""
+    params = {"$where": f"fiscal_year={fiscal_year}", "$order": ":id", "$limit": limit, "$offset": offset}
+
+    for attempt in range(1, config.MAX_RETRIES + 1):
+        try:
+            response = requests.get(config.API_URL, params=params, timeout=config.REQUEST_TIMEOUT_SECONDS)
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as error:
+            if attempt == config.MAX_RETRIES:
+                raise
+            wait_seconds = 2**attempt
+            logger.warning(f"FY{fiscal_year} offset {offset:,}: attempt {attempt} failed ({error}). Retrying in {wait_seconds}s")
+            time.sleep(wait_seconds)
 
 def fetch_year(fiscal_year: int) -> pd.DataFrame:
     """Fetch all payroll rows for one fiscal year, page by page, as a DataFrame."""
