@@ -4,6 +4,7 @@ import argparse
 import logging
 
 from payroll_pipeline.ingest import ingest_year
+from payroll_pipeline.load import load_raw
 from payroll_pipeline.validate import validate_year
 
 
@@ -35,6 +36,7 @@ def main() -> None:
     validate_parser.add_argument(
         "--year", type=int, nargs="+", required=True, help="One or more fiscal years"
     )
+    subcommands.add_parser("load", help="Load all raw Parquet files into DuckDB")
 
     args = parser.parse_args()
 
@@ -45,3 +47,6 @@ def main() -> None:
     elif args.command == "validate":
         for year in args.year:
             validate_year(year)
+
+    elif args.command == "load":
+        load_raw()
