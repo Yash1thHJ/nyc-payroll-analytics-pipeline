@@ -4,9 +4,8 @@
 > AI assistants: read this right after `CLAUDE.md`.
 
 ## Current status
-- **Current day / sprint:** Day 3 — raw validation and DuckDB load
-- **Last updated:** 2026-11-30
--  Day 4 — dbt setup + staging, last updated 2026-12-02
+- **Current day / sprint:** Day 4 — dbt setup + staging models
+- **Last updated:** 2026-12-02
 
 ## Session log
 
