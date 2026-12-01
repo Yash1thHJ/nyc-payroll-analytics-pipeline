@@ -4,6 +4,7 @@ import argparse
 import logging
 
 from payroll_pipeline.ingest import ingest_year
+from payroll_pipeline.validate import validate_year
 
 
 def main() -> None:
@@ -28,8 +29,19 @@ def main() -> None:
         help="One or more fiscal years, e.g. 2024 2025",
     )
 
+    validate_parser = subcommands.add_parser(
+        "validate", help="Validate raw Parquet files against the schema"
+    )
+    validate_parser.add_argument(
+        "--year", type=int, nargs="+", required=True, help="One or more fiscal years"
+    )
+
     args = parser.parse_args()
 
     if args.command == "ingest":
         for year in args.year:
             ingest_year(year)
+
+    elif args.command == "validate":
+        for year in args.year:
+            validate_year(year)
