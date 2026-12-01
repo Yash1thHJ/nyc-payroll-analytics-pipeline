@@ -6,6 +6,7 @@
 ## Current status
 - **Current day / sprint:** Day 3 — raw validation and DuckDB load
 - **Last updated:** 2026-11-30
+-  Day 4 — dbt setup + staging, last updated 2026-12-02
 
 ## Session log
 
@@ -32,6 +33,12 @@
 - **Next:** Day 3: validate raw data with pandera, load into DuckDB.
 - **Blockers / questions:** —
 - **New concepts learned:** requests, JSON → Python objects, pagination/offset, functions + type hints, Parquet, logging, silent failures, try/except, retries/backoff, argparse CLI.
+
+### 2026-11-30 to 2026-12-02
+- **Done:** Raw validation with pandera (17-column schema, strict, lazy) in validate.py; DuckDB load (all raw files → raw_payroll, idempotent) in load.py; validate and load CLI commands. FY2025: 550,219 rows validated and loaded. Set up notebook exploration (ipykernel).
+- **Next:** Day 4: dbt setup and staging models.
+- **Blockers / questions:** —
+- **New concepts learned:** data validation, pandera schemas, regex basics, DuckDB, SQL on Parquet, context managers.
 
 <!-- Copy this block for each new session:
 ### YYYY-MM-DD

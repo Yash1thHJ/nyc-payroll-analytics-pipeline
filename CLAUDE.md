@@ -88,7 +88,7 @@ These change only through the Decision Log (section 12).
 ## 6. Workflow (how a real team works)
 
 1. **Every task is a GitHub Issue** with a clear goal and a Definition of Done.
-2. **One branch per issue:** `day-<n>/<short-name>`, e.g. `day-2/ingestion`.
+2. 2. **One branch per task:** \<type>/<short-name>`, e.g. `feature/validate-load`, `fix/missing-token`.`
 3. **Small commits in present tense**, e.g. `Add fiscal-year ingestion with pagination`.
 4. **Open a Pull Request** that describes what changed, why, and how it was tested.
 5. **Claude reviews the PR.** Yashwanth fixes the comments, then merges.
@@ -150,7 +150,7 @@ These change only through the Decision Log (section 12).
 |---|---|---|
 | 1 | Repo, environment and folder structure; first manual look at the data; `docs/data_profile.md` | ✅ |
 | 2 | `ingest.py`: API → raw Parquet by fiscal year, with pagination, logging, retries; idempotent | ✅ |
-| 3 | pandera raw validation; load raw into DuckDB | ☐ |
+| 3 | pandera raw validation; load raw into DuckDB | ✅ |
 | 4 | dbt setup + staging models (types, cleaning, personal-data masking) | ☐ |
 | 5 | dbt intermediate + mart models (agency-year, overtime, headcount, pay basis) | ☐ |
 | 6 | dbt tests + reconciliation tests | ☐ |
@@ -179,6 +179,7 @@ Learning new tools may stretch days. Quality comes before speed, but scope does 
 | 2026-11-19 | 10-day MVP | Yashwanth wants the project portfolio-ready quickly |
 | 2026-11-29 | Ingestion uses pandas (`pd.DataFrame`, `to_parquet`) instead of pyarrow directly | Yashwanth knows pandas; fewer new concepts; same output |
 | 2026-11-29 | Ingestion fails loudly on HTTP errors and retries 3 times with backoff | A server error once caused a silent partial download (300,000 of 550,219 rows) |
+| 2026-12-01 | Branch names use <type>/<short-name> instead of day-<n>/... | Industry convention; describes the work, not a personal schedule |
 
 ---
 
