@@ -88,7 +88,7 @@ These change only through the Decision Log (section 12).
 ## 6. Workflow (how a real team works)
 
 1. **Every task is a GitHub Issue** with a clear goal and a Definition of Done.
-2. 2. **One branch per task:** \<type>/<short-name>`, e.g. `feature/validate-load`, `fix/missing-token`.`
+2. **One branch per task:** `<type>/<short-name>`, e.g. `feature/validate-load`, `fix/missing-token`.
 3. **Small commits in present tense**, e.g. `Add fiscal-year ingestion with pagination`.
 4. **Open a Pull Request** that describes what changed, why, and how it was tested.
 5. **Claude reviews the PR.** Yashwanth fixes the comments, then merges.
