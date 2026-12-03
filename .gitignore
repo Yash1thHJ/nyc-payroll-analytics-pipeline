@@ -227,3 +227,9 @@ data/
 
 # Personal experiments (never commit)
 scratch/
+
+# dbt generated files
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
