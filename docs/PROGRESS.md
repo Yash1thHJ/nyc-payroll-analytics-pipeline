@@ -4,8 +4,8 @@
 > AI assistants: read this right after `CLAUDE.md`.
 
 ## Current status
-- **Current day / sprint:** Day 4 — dbt setup + staging models
-- **Last updated:** 2026-12-02
+- **Current day / sprint:** Day 5 — dbt mart models
+- **Last updated:** 2026-12-03
 
 ## Session log
 
@@ -38,6 +38,12 @@
 - **Next:** Day 4: dbt setup and staging models.
 - **Blockers / questions:** —
 - **New concepts learned:** data validation, pandera schemas, regex basics, DuckDB, SQL on Parquet, context managers.
+
+### 2026-12-02 to 2026-12-03
+- **Done:** Set up dbt (dbt-core + dbt-duckdb, profiles in repo), declared raw_payroll source, built stg_payroll (casts, text cleaning, UNKNOWN labels, person_key hash, names dropped, total_pay, negative-pay flag). FY2025: 550,219 rows, 547,371 distinct people.
+- **Next:** Day 5: mart models (overtime by agency/year, headcount, pay basis).
+- **Blockers / questions:** —
+- **New concepts learned:** dbt project/profile/source/model, Jinja source(), views, CTEs in dbt, md5 hashing, DuckDB single-writer lock.
 
 <!-- Copy this block for each new session:
 ### YYYY-MM-DD
