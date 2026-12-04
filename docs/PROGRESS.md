@@ -4,7 +4,7 @@
 > AI assistants: read this right after `CLAUDE.md`.
 
 ## Current status
-- **Current day / sprint:** Day 6 — dbt tests + reconciliation
+- **Current day / sprint:** Day 7 — automated HTML report
 - **Last updated:** 2026-12-04
 
 ## Session log
@@ -50,6 +50,12 @@
 - **Next:** Day 6: dbt tests (not_null, unique, accepted_values, reconciliation) and metric definitions.
 - **Blockers / questions:** Why did NYPD headcount jump in FY2024? Investigate before reporting.
 - **New concepts learned:** marts vs staging, ref(), table vs view materialization, parallel dbt builds, non-additive distinct counts.
+
+### 2026-12-04 (session 2)
+- **Done:** Added 11 dbt tests: not_null and accepted_values on stg_payroll; singular tests for raw→staging row count, mart pay records = staging rows, mart uniqueness; negative-pay share warning. `dbt build` passes 14/14. Wrote docs/metrics.md.
+- **Next:** Day 7: automated HTML report with charts from the marts. FY2026 ingest still pending.
+- **Blockers / questions:** NYPD FY2024 headcount jump still to investigate.
+- **New concepts learned:** generic vs singular dbt tests, test severity (warn), dbt build, metric definitions, non-additive metrics.
 
 <!-- Copy this block for each new session:
 ### YYYY-MM-DD

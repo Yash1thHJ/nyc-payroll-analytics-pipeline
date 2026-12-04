@@ -153,7 +153,7 @@ These change only through the Decision Log (section 12).
 | 3 | pandera raw validation; load raw into DuckDB | ✅ |
 | 4 | dbt setup + staging models (types, cleaning, personal-data masking) | ✅ |
 | 5 | dbt intermediate + mart models (agency-year, overtime, headcount, pay basis) | ✅ |
-| 6 | dbt tests + reconciliation tests | ☐ |
+| 6 | dbt tests + reconciliation tests | ✅ |
 | 7 | Automated HTML report with charts | ☐ |
 | 8 | AI summary with the Claude API + number-verification guardrail + anomaly flags | ☐ |
 | 9 | GitHub Actions: CI on PRs, scheduled run, publish to GitHub Pages | ☐ |
@@ -182,6 +182,7 @@ Learning new tools may stretch days. Quality comes before speed, but scope does 
 | 2026-12-01 | Branch names use `<type>/<short-name>` instead of `day-<n>/...` | Industry convention; describes the work, not a personal schedule |
 | 2026-12-03 | person_key = md5 of payroll_number, names, mid_init, agency_start_date; names dropped in staging | No employee ID in source; enables distinct headcount without storing PII |
 | 2026-12-04 | Timeout 180s, retries 5; title_description nullable (blank titles in FY2022 → UNKNOWN) | API pages took >60s and returned 503s under load; validation found 5 blank titles in FY2022 |
+| 2026-12-04 | dbt build (run + test) is the standard command; negative-pay share is a warning (>1%), not a failure | Tests gate the marts; unusual but plausible data should alert, not block |
 
 ---
 
