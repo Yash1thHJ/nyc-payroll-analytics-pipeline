@@ -23,5 +23,5 @@ SOCRATA_APP_TOKEN = os.getenv("SOCRATA_APP_TOKEN")  # None if not set
 
 # --- Ingestion settings ---
 PAGE_SIZE = 50_000  # rows per API request
-REQUEST_TIMEOUT_SECONDS = 60  # give up on a request after this long
+REQUEST_TIMEOUT_SECONDS = 180  # give up on a request after this long
 MAX_RETRIES = 3  # how many times to retry a failed request
