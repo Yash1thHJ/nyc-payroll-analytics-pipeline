@@ -15,7 +15,7 @@ RAW_SCHEMA = pa.DataFrameSchema(
     {
         "fiscal_year": pa.Column(str, pa.Check.str_matches(r"^\d{4}$")),
         "payroll_number": pa.Column(str),
-        "title_description": pa.Column(str),
+        "title_description": pa.Column(str, nullable=True),
         "agency_name": pa.Column(str, nullable=True),
         "work_location_borough": pa.Column(str, nullable=True),
         "agency_start_date": pa.Column(str, nullable=True),
