@@ -179,8 +179,9 @@ Learning new tools may stretch days. Quality comes before speed, but scope does 
 | 2026-11-19 | 10-day MVP | Yashwanth wants the project portfolio-ready quickly |
 | 2026-11-29 | Ingestion uses pandas (`pd.DataFrame`, `to_parquet`) instead of pyarrow directly | Yashwanth knows pandas; fewer new concepts; same output |
 | 2026-11-29 | Ingestion fails loudly on HTTP errors and retries 3 times with backoff | A server error once caused a silent partial download (300,000 of 550,219 rows) |
-| 2026-12-01 | Branch names use <type>/<short-name> instead of day-<n>/... | Industry convention; describes the work, not a personal schedule |
+| 2026-12-01 | Branch names use `<type>/<short-name>` instead of `day-<n>/...` | Industry convention; describes the work, not a personal schedule |
 | 2026-12-03 | person_key = md5 of payroll_number, names, mid_init, agency_start_date; names dropped in staging | No employee ID in source; enables distinct headcount without storing PII |
+
 ---
 
 ## 13. Key risks and how we handle them
