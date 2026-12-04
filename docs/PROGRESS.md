@@ -4,8 +4,8 @@
 > AI assistants: read this right after `CLAUDE.md`.
 
 ## Current status
-- **Current day / sprint:** Day 5 — dbt mart models
-- **Last updated:** 2026-12-03
+- **Current day / sprint:** Day 6 — dbt tests + reconciliation
+- **Last updated:** 2026-12-04
 
 ## Session log
 
@@ -44,6 +44,12 @@
 - **Next:** Day 5: mart models (overtime by agency/year, headcount, pay basis).
 - **Blockers / questions:** —
 - **New concepts learned:** dbt project/profile/source/model, Jinja source(), views, CTEs in dbt, md5 hashing, DuckDB single-writer lock.
+
+### 2026-12-04
+- **Done:** Built mart_agency_year and mart_pay_basis_year (tables). Ingested FY2022–2024 (FY2026 retrying); validation caught blank job titles in FY2022 → schema + staging updated. Loaded 2,279,063 rows across 4 years. Raised API timeout/retries after 503s and timeouts. First trend: NYPD overtime per employee +37% FY2022→FY2025.
+- **Next:** Day 6: dbt tests (not_null, unique, accepted_values, reconciliation) and metric definitions.
+- **Blockers / questions:** Why did NYPD headcount jump in FY2024? Investigate before reporting.
+- **New concepts learned:** marts vs staging, ref(), table vs view materialization, parallel dbt builds, non-additive distinct counts.
 
 <!-- Copy this block for each new session:
 ### YYYY-MM-DD
