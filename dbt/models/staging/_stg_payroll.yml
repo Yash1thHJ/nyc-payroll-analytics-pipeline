@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_payroll
+    description: "Cleaned payroll records: one row per pay record (person × agency × title × pay basis × year). Names removed."
+    columns:
+      - name: person_key
+        description: "md5 hash identifying a person; replaces names"
+        data_tests:
+          - not_null
+
+      - name: fiscal_year
+        data_tests:
+          - not_null
+
+      - name: agency_name
+        data_tests:
+          - not_null
+
+      - name: title_description
+        data_tests:
+          - not_null
+
+      - name: pay_basis
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['PER ANNUM', 'PER DAY', 'PER HOUR', 'PRORATED ANNUAL']
+
+      - name: leave_status_as_of_june_30
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['ACTIVE', 'CEASED', 'ON LEAVE', 'ON SEPARATION LEAVE', 'SEASONAL']
