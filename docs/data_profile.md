@@ -151,6 +151,14 @@ A person can appear in more than one row in the same year.
 - At least one sampled row (FY2026) had no `agency_name`. The API omits blank fields from its responses.
 - The full count will be measured when the raw data is loaded (Day 3). These rows will be labelled `UNKNOWN`, not dropped.
 
+### 5.8 FY2026: agency name missing, and an agency rename (found 2026-12-06)
+- FY2026 rows have no `agency_name` field at all (16 fields instead of 17); all 561,580 values are blank.
+- `payroll_number` maps to exactly one agency name in FY2022–FY2025, except code 858, which was
+  renamed from `DEPT OF INFO TECH & TELECOMM` (FY2022) to `TECHNOLOGY & INNOVATION` (FY2023+).
+- **Handling rule:** staging uses the most recent agency name per `payroll_number` for every year
+  (fills FY2026 and keeps renamed agencies continuous). The source value is kept in
+  `agency_name_reported`, and `is_agency_name_inferred` flags filled rows.
+
 ---
 
 ## 6. Business questions

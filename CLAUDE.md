@@ -183,6 +183,7 @@ Learning new tools may stretch days. Quality comes before speed, but scope does 
 | 2026-12-03 | person_key = md5 of payroll_number, names, mid_init, agency_start_date; names dropped in staging | No employee ID in source; enables distinct headcount without storing PII |
 | 2026-12-04 | Timeout 180s, retries 5; title_description nullable (blank titles in FY2022 → UNKNOWN) | API pages took >60s and returned 503s under load; validation found 5 blank titles in FY2022 |
 | 2026-12-04 | dbt build (run + test) is the standard command; negative-pay share is a warning (>1%), not a failure | Tests gate the marts; unusual but plausible data should alert, not block |
+| 2026-12-06 | agency_name = latest name per payroll_number (all years); raw columns always stored as text | FY2026 has no agency names; code 858 was renamed in FY2023; all-blank columns were saved as numbers |
 
 ---
 
