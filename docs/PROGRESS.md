@@ -57,6 +57,12 @@
 - **Blockers / questions:** NYPD FY2024 headcount jump still to investigate.
 - **New concepts learned:** generic vs singular dbt tests, test severity (warn), dbt build, metric definitions, non-additive metrics.
 
+### 2026-12-06
+- **Done:** Ingested FY2026 (561,580 rows; retries rescued ~10 failed requests). Validation caught agency_name stored as a number: FY2026 has no agency names. Fixed ingestion to always store text; added agency lookup in staging (latest name per payroll_number), unifying the 858 rename. 5 years, 2,840,643 rows; dbt build 14/14.
+- **Next:** Day 7: automated HTML report.
+- **Blockers / questions:** NYPD FY2024 headcount jump still to investigate.
+- **New concepts learned:** inferring missing values from a reliable key, arg_max, left joins in dbt, table aliases, notebook connection scope.
+
 <!-- Copy this block for each new session:
 ### YYYY-MM-DD
 - **Done:**
