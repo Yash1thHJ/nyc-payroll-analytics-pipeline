@@ -84,6 +84,7 @@ def save_raw(df: pd.DataFrame, fiscal_year: int) -> Path:
     """Save one fiscal year's raw data as Parquet and return the file path."""
     path = config.RAW_DIR / "payroll" / f"fiscal_year={fiscal_year}" / "data.parquet"
     path.parent.mkdir(parents=True, exist_ok=True)
+    df = df.astype("string")
     df.to_parquet(path, index=False)
     logger.info(f"FY{fiscal_year}: saved {len(df):,} rows to {path}")
     return path
