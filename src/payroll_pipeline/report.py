@@ -1,5 +1,6 @@
 """Build the static HTML report from the dbt marts."""
 
+import html
 import logging
 from datetime import datetime
 from pathlib import Path
@@ -7,10 +8,9 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 import plotly.express as px
-import html
 
-from payroll_pipeline.summarize import build_facts, write_summary
 from payroll_pipeline import config
+from payroll_pipeline.summarize import build_facts, write_summary
 
 logger = logging.getLogger(__name__)
 
