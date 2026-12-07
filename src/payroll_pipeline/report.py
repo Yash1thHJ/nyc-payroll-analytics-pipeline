@@ -1,5 +1,6 @@
 """Build the static HTML report from the dbt marts."""
 
+import html
 import logging
 from datetime import datetime
 from pathlib import Path
@@ -9,6 +10,7 @@ import pandas as pd
 import plotly.express as px
 
 from payroll_pipeline import config
+from payroll_pipeline.summarize import build_facts, write_summary
 
 logger = logging.getLogger(__name__)
 
@@ -168,6 +170,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div class="kpi"><div class="label">People paid (FY{year})</div><div class="value">{people_paid}</div></div>
     <div class="kpi"><div class="label">Top overtime agency</div><div class="value">{top_ot_paid}</div><div class="label">{top_ot_agency}</div></div>
   </section>
+  
+  <section class="card"><h2>Summary</h2><p>{summary}</p></section>
 
   <section class="card">{chart_top_ot}</section>
   <section class="card">{chart_ot_trend}</section>
@@ -199,15 +203,16 @@ def fig_to_div(fig) -> str:
 def build_report(output_path: Path = REPORT_PATH) -> Path:
     """Load marts, build charts and write the HTML report."""
     agency, pay_basis, people_paid = load_marts()
-    html = HTML_TEMPLATE.format(
+    page = HTML_TEMPLATE.format(
         **build_kpis(agency, people_paid),
         chart_top_ot=fig_to_div(chart_top_ot(agency)),
         chart_ot_trend=fig_to_div(chart_ot_trend(agency)),
         chart_headcount=fig_to_div(chart_headcount(pay_basis)),
         chart_avg_pay=fig_to_div(chart_avg_pay(pay_basis)),
         generated_at=datetime.now().strftime("%Y-%m-%d %H:%M"),
+        summary=html.escape(write_summary(build_facts(agency, people_paid))),
     )
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(html, encoding="utf-8")
+    output_path.write_text(page, encoding="utf-8")
     logger.info(f"Report written to {output_path}")
     return output_path
