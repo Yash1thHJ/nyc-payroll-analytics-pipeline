@@ -5,8 +5,8 @@ import logging
 
 from payroll_pipeline.ingest import ingest_year
 from payroll_pipeline.load import load_raw
-from payroll_pipeline.validate import validate_year
 from payroll_pipeline.report import build_report
+from payroll_pipeline.validate import validate_year
 
 
 def main() -> None:
@@ -39,7 +39,6 @@ def main() -> None:
     )
     subcommands.add_parser("load", help="Load all raw Parquet files into DuckDB")
     subcommands.add_parser("report", help="Build the HTML report from the marts")
-
 
     args = parser.parse_args()
 

@@ -28,7 +28,9 @@ def load_marts() -> tuple[pd.DataFrame, pd.DataFrame, int]:
             where fiscal_year = (select max(fiscal_year) from stg_payroll)
             """
         ).fetchone()[0]
-    logger.info(f"Loaded {len(agency):,} agency rows and {len(pay_basis):,} pay-basis rows")
+    logger.info(
+        f"Loaded {len(agency):,} agency rows and {len(pay_basis):,} pay-basis rows"
+    )
     return agency, pay_basis, people_paid
 
 
@@ -91,7 +93,11 @@ def chart_headcount(pay_basis: pd.DataFrame):
         color="pay_basis",
         barmode="group",
         title=f"Headcount by pay basis (FY{first}–FY{latest})",
-        labels={"headcount": "People paid", "fiscal_year": "Fiscal year", "pay_basis": "Pay basis"},
+        labels={
+            "headcount": "People paid",
+            "fiscal_year": "Fiscal year",
+            "pay_basis": "Pay basis",
+        },
     )
     fig.update_xaxes(dtick=1)
     return fig
@@ -109,7 +115,10 @@ def chart_avg_pay(pay_basis: pd.DataFrame):
         y="avg_total_pay_per_employee",
         text_auto=",.0f",
         title=f"Average total pay received per person, by pay basis (FY{latest})",
-        labels={"avg_total_pay_per_employee": "Avg total pay received ($)", "pay_basis": "Pay basis"},
+        labels={
+            "avg_total_pay_per_employee": "Avg total pay received ($)",
+            "pay_basis": "Pay basis",
+        },
     )
     return fig
 
