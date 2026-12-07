@@ -63,6 +63,13 @@
 - **Blockers / questions:** NYPD FY2024 headcount jump still to investigate.
 - **New concepts learned:** inferring missing values from a reliable key, arg_max, left joins in dbt, table aliases, notebook connection scope.
 
+### 2026-12-07
+- Built `report.py` + `payroll-pipeline report` command → `reports/index.html`
+- KPI tiles (total pay, people paid, top OT agency) + 4 charts (Q1–Q4) + data notes
+- Finding: Correction OT per employee $33.5k → $43.1k (FY2025→26) driven by headcount −23%, total OT flat
+- Open questions: headcount swings (NYPD FY2024, Correction FY2025); per-day drop FY2022→23
+- Next: Claude API summary with number-verification guardrail
+
 <!-- Copy this block for each new session:
 ### YYYY-MM-DD
 - **Done:**
