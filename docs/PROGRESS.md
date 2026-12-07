@@ -69,6 +69,7 @@
 - Finding: Correction OT per employee $33.5k → $43.1k (FY2025→26) driven by headcount −23%, total OT flat
 - Open questions: headcount swings (NYPD FY2024, Correction FY2025); per-day drop FY2022→23
 - Next: Claude API summary with number-verification guardrail
+- Added rule-based summary (summarize.py) + first pytest suite (4 tests, fake data)
 
 <!-- Copy this block for each new session:
 ### YYYY-MM-DD
