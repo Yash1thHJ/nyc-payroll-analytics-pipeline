@@ -1,0 +1,65 @@
+name: Pipeline and report
+
+on:
+  schedule:
+    - cron: "17 2 * * 1" # every Monday 02:17 UTC
+  workflow_dispatch: # adds a "Run workflow" button
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  FISCAL_YEARS: "2022 2023 2024 2025 2026"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Ingest raw data
+        run: uv run payroll-pipeline ingest --year $FISCAL_YEARS
+
+      - name: Validate raw data
+        run: uv run payroll-pipeline validate --year $FISCAL_YEARS
+
+      - name: Load into DuckDB
+        run: uv run payroll-pipeline load
+
+      - name: Build and test dbt models
+        run: uv run dbt build --project-dir dbt --profiles-dir dbt
+
+      - name: Build HTML report
+        run: uv run payroll-pipeline report
+
+      - name: Package report for Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: reports
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
