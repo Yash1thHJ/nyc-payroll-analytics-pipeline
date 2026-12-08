@@ -59,7 +59,7 @@ def fetch_page(
         except requests.RequestException as error:
             if attempt == config.MAX_RETRIES:
                 raise
-            wait_seconds = 2**attempt
+            wait_seconds = min(2**attempt, 60)
             logger.warning(
                 f"FY{fiscal_year} offset {offset:,}: attempt {attempt} failed ({error}). Retrying in {wait_seconds}s"
             )
