@@ -71,6 +71,12 @@
 - Next: Claude API summary with number-verification guardrail
 - Added rule-based summary (summarize.py) + first pytest suite (4 tests, fake data)
 
+### 2026-12-08
+- CI workflow (ruff + pytest) green on PRs
+- Scheduled pipeline + GitHub Pages: live report at https://yash1thhj.github.io/nyc-payroll-analytics-pipeline/
+- First run failed on API 503s → retries 8, backoff capped at 60s → second run succeeded (build ~39 min)
+- Parking lot: cache FY2022–2025 raw data in Actions to cut run time and API load
+
 <!-- Copy this block for each new session:
 ### YYYY-MM-DD
 - **Done:**

@@ -156,7 +156,7 @@ These change only through the Decision Log (section 12).
 | 6 | dbt tests + reconciliation tests | ✅ |
 | 7 | Automated HTML report with charts | ✅ |
 | 8 | AI summary with the Claude API + number-verification guardrail + anomaly flags | ☐ |
-| 9 | GitHub Actions: CI on PRs, scheduled run, publish to GitHub Pages | ☐ |
+| 9 | GitHub Actions: CI on PRs, scheduled run, publish to GitHub Pages | ✅ |
 | 10 | README, architecture diagram, resume bullets, mock interview | ☐ |
 
 Learning new tools may stretch days. Quality comes before speed, but scope does not grow.
@@ -186,6 +186,8 @@ Learning new tools may stretch days. Quality comes before speed, but scope does 
 | 2026-12-06 | agency_name = latest name per payroll_number (all years); raw columns always stored as text | FY2026 has no agency names; code 858 was renamed in FY2023; all-blank columns were saved as numbers |
 | 2026-12-07 | Report = static HTML (plotly, CDN); generated HTML not committed, published by CI later | Keeps Git clean; Pages deploy on Day 9 |
 | 2026-12-07 | Rule-based summary always shown; Claude API summary is an optional upgrade (needs key + credit) | Free, deterministic, every number comes from the data |
+| 2026-12-08 | CI (ruff + pytest) on every PR; full pipeline weekly + manual, deployed to GitHub Pages | Every change is checked; report stays fresh without manual work |
+| 2026-12-08 | MAX_RETRIES 8, backoff capped at 60s | First Actions run failed on repeated 503s from the API |
 
 ---
 
